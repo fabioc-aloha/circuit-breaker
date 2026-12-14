@@ -25,6 +25,12 @@ test('bootstrap wires only the consent UI to the hosted instance', () => {
   assert.doesNotMatch(bootstrap, /CorreaXConstellationTracker/);
 });
 
+test('the site validator expects the hosted shape, not the retired core', () => {
+  const validator = read('scripts/validate-site.mjs');
+  assert.match(validator, /tracker\.correax\.com\/client\/v1\/tracker\.js/);
+  assert.doesNotMatch(validator, /constellation-tracker/);
+});
+
 test('the settings panel carries the consent choice block', () => {
   const html = read('index.html');
   for (const id of ['analytics-choice', 'analytics-allow', 'analytics-decline', 'analytics-withdraw', 'analytics-status']) {

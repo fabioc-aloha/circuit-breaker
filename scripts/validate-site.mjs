@@ -10,7 +10,6 @@ const REQUIRED_FILES = [
   'sitemap.xml',
   'llms.txt',
   'staticwebapp.config.json',
-  'client/constellation-tracker.js',
   'client/tracker-bootstrap.js',
 ];
 const EXTERNAL_REFERENCE = /^(?:https?:|mailto:|tel:|data:|#)/i;
@@ -156,11 +155,10 @@ export function validateSite(root, { trackingEnabled = false } = {}) {
     }
   }
 
-  const trackerMeta = metaContent(html, 'name', 'correax-tracker') === 'enabled';
-  const trackerCoreCount = countScript(html, '/client/constellation-tracker.js');
+  const trackerCoreCount = countScript(html, 'https://tracker.correax.com/client/v1/tracker.js');
   const trackerBootstrapCount = countScript(html, '/client/tracker-bootstrap.js');
-  const trackerActive = trackerMeta || trackerCoreCount > 0 || trackerBootstrapCount > 0;
-  const trackerComplete = trackerMeta && trackerCoreCount === 1 && trackerBootstrapCount === 1;
+  const trackerActive = trackerCoreCount > 0 || trackerBootstrapCount > 0;
+  const trackerComplete = trackerCoreCount === 1 && trackerBootstrapCount === 1;
   if (trackingEnabled && !trackerComplete) failures.push('index.html: tracker activation missing from production build');
   if (!trackingEnabled && trackerActive) failures.push('index.html: tracker activation present in preview build');
 
