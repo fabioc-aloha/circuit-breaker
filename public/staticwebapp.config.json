@@ -35,7 +35,7 @@
     }
   ],
   "globalHeaders": {
-    "Content-Security-Policy": "default-src 'self'; base-uri 'self'; connect-src 'self' https://tracker.correax.com; frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; object-src 'none'; script-src 'self' 'sha256-dn1n53bEKjbo9JEDirosL5oWqfC8HP52fFDkdu20xMs='; style-src 'self'; upgrade-insecure-requests",
+    "Content-Security-Policy": "default-src 'self'; base-uri 'self'; connect-src 'self' https://tracker.correax.com; frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; object-src 'none'; script-src 'self' 'sha256-dn1n53bEKjbo9JEDirosL5oWqfC8HP52fFDkdu20xMs=' https://tracker.correax.com; style-src 'self'; upgrade-insecure-requests",
     "Permissions-Policy": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",

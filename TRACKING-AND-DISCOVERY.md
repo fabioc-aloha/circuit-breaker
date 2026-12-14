@@ -9,18 +9,19 @@ Fleet audit baseline: 2026-12-14.
 - **Origin:** https://cb.correax.com
 - **Tracker siteKey:** `circuit-breaker`
 - **Consent mode (registry contract):** `eu-opt-in`
-- **Client:** Legacy local copy; its core exposes page_view and consent methods only (no engagement support).
+- **Client:** Hosted client (`https://tracker.correax.com/client/v1/tracker.js`, `data-site-key="circuit-breaker"`, `data-consent-mode="eu-opt-in"`), injected at build time by `scripts/tracker-markup.mjs` when `CB_TRACKER_ENABLED=true`, plus the slim bootstrap at `public/client/tracker-bootstrap.js` (consent UI wiring only). The consent choice block lives in the settings panel (Privacy section). Migrated 2026-12-14; the local core is deleted.
 
 Registered goals for this site:
 
-| Goal | Fed by | Status (2026-12-14 audit) |
+| Goal | Fed by | Status |
 |---|---|---|
-| Played 5+ minutes | `engagement` event with `engagedMs >= 300000` | NOT WIRED: the client sends no engagement events. The hosted client sends them by default; this goal starts counting after migration. |
+| Played 5+ minutes | `engagement` event with `engagedMs >= 300000` | WIRED (2026-12-14): the hosted client sends engagement events by default. |
+| Engaged 5+ minutes (fleet) | same `engagement` events | Automatic with the hosted client. |
 
-## Known gaps for this site (2026-12-14)
+## Resolved gaps (2026-12-14 migration)
 
-- No engagement instrumentation (see Goals).
-- Local core gaps: no `tracker_ignore` / webdriver guard, non-EU denial override, hardcoded enabling meta.
+- No engagement instrumentation: closed by the hosted client.
+- Local core gaps (no `tracker_ignore` / webdriver guard, non-EU denial override, hardcoded enabling meta): closed; the hosted client carries the guards and honors a stored denial in every timezone, and activation is the build-time env gate.
 
 ## Tracker rules (fleet-wide)
 
